@@ -1,4 +1,4 @@
-# Consegna TCP - Reti di Calcolatori (a.a 2026-27)
+# Consegna UDP - Reti di Calcolatori (a.a 2026-27)
 
 ## Informazioni generali
 - Gruppo: G4
@@ -6,11 +6,11 @@
 - Ambiente di sviluppo: Eclipse CDT
 
 ## Struttura dei progetti
-- serverTCP_G4: progetto Eclipse del server TCP( resta in ascolto, accetta connessioni, stampa l'IP del client, invia "connessione avvenuta", riceve n1, n2, n3, calcola n1+n2-n3, stampa "la somma di n1+n2-n3=res" e invia "QUIT" se il risultato è 100, altrimenti il risultato).
-- clientTCP_G4: progetto Eclipse del client TCP( legge IP e porta da tastiera, si connette, stampa "connessione avvenuta", invia tre interi n1, n2, n3, stampa la risposta del server e termina chiudendo la connessione se riceve "QUIT"). 
+- serverUDP_G4 (`UDP/server.c`): server UDP che resta in ascolto, riceve il messaggio iniziale dal client, risolve e stampa il nomehost del client, invia "OK", riceve stringhe alfanumeriche, converte in MAIUSCOLO ogni vocale presente e rinvia la stringa manipolata al client.
+- clientUDP_G4 (`UDP/client.c`): client UDP che legge nomehost e porta del server da tastiera, invia il messaggio iniziale, riceve e stampa "OK", invia stringhe alfanumeriche, stampa le vocali maiuscole ricevute e termina quando viene inserita una stringa vuota.
 
 ## Compilazione ed esecuzione
-1. Compilare entrambi i progetti collegando la libreria ws2_32.
-2. Avviare prima il server (serverTCP_G4).
-3. Avviare il client(clientTCP_G4) e inserire da tastiera l'indirizzo IP e la porta del server. 
-4. Inserire tre numeri interi alla volta fino a quando il calcolo n1 + n2 - n3 restituisce 100 e il server invia "QUIT". 
+1. Compilare entrambi i sorgenti collegando la libreria ws2_32.
+2. Avviare prima il server (`serverUDP_G4`).
+3. Avviare il client (`clientUDP_G4`) e inserire da tastiera il nome dell'host e la porta del server.
+4. Inserire una stringa alfanumerica alla volta per ricevere le vocali in maiuscolo, fino all'inserimento di una stringa vuota per terminare il client.
